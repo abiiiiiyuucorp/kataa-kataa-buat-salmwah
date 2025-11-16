@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kata-Kata buat salmwaa💜</title>
+  <style>
+    :root{
+      --bg1: #2b0b3a;
+      --bg2: #5b2b8a;
+      --card: rgba(255,255,255,0.06);
+      --accent: #ff9ad1;
+      --text: #f6eef8;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 20%, #3a0f57 0%, transparent 15%),
+                  radial-gradient(1000px 500px at 90% 80%, #6f3fb0 0%, transparent 20%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    .card{
+      width: min(900px, 96%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:22px;
+      align-items:start;
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+
+    .left{
+      padding:14px 8px;
+    }
+
+    h1{
+      margin:0 0 8px 0;
+      font-size:28px;
+      letter-spacing:0.4px;
+      color:var(--accent);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .subtitle{
+      margin:0 0 18px 0;
+      color: #ffe8f7;
+      opacity:0.9;
+    }
+
+    .quote{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:22px;
+      min-height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-size:18px;
+      line-height:1.6;
+      color:var(--text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    .emoji{
+      font-size:46px;
+      display:block;
+      margin-bottom:12px;
+      animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{ transform: translateY(0) }
+      50%{ transform: translateY(-8px) }
+    }
+
+    .controls{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+    }
+
+    .btn{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      letter-spacing:0.2px;
+      transition: transform .14s ease, box-shadow .14s ease;
+      box-shadow: 0 6px 18px rgba(75, 0, 110, 0.18);
+    }
+
+    .btn:active{ transform: translateY(2px); }
+    .btn-primary{
+      background: linear-gradient(180deg, #ff7bbd, #ff5ca8);
+      color:#2b0026;
+      border:none;
+      box-shadow: 0 8px 30px rgba(255,92,160,0.26);
+    }
+
+    .right{
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+    }
+
+    .list{
+      background: var(--card);
+      border-radius:10px;
+      padding:14px;
+      max-height:420px;
+      overflow:auto;
+      font-size:14px;
+      line-height:1.5;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .list h3{
+      margin:0 0 8px 0;
+      color:#ffdff0;
+      font-size:15px;
+    }
+
+    .list p{
+      margin:0 0 12px 0;
+      color:#f0e7f4;
+      opacity:0.95;
+    }
+
+    .small{
+      font-size:13px;
+      opacity:0.85;
+    }
+
+    footer{
+      margin-top:14px;
+      text-align:center;
+      font-size:13px;
+      opacity:0.8;
+      color:#ffdff0;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; }
+      .right{ order:2; }
+      .left{ order:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <div class="left">
+        <h1>Kata-Kata buat salmwaa 💜</h1>
+        <p class="subtitle">Setiap klik akan munculin kata-kata bucin lucu & panjang — cocok buat di-share.</p>
+
+        <div class="quote" id="quoteBox" aria-live="polite">
+          <div>
+            <div class="emoji">💞🐣</div>
+            <div id="quoteText">"Aku tuh kadang mikir, kenapa ya aku bisa sesayang ini sama kamu? Padahal kamu kalau chat suka ngilang, balasnya kayak burung hantu—aktif jam 2 pagi. Tapi tetap aja, hati ini auto online kalau itu soal kamu."</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="btnNew">Ganti Kata</button>
+          <button class="btn" id="btnCopy">Salin</button>
+          <button class="btn" id="btnShare">Buka di Tab Baru</button>
+        </div>
+
+        <footer>Ingin style lain? Ketik saja—aku bantu modifikasi 💜</footer>
+      </div>
+
+      <div class="right">
+        <div class="list">
+          <h3>Beberapa Kata Bucin Lainnya</h3>
+          <p class="small">Klik "Ganti Kata" untuk mendapatkan salah satu dari kata-kata ini (atau lebih banyak lagi).</p>
+          <div id="miniList">
+            <!-- diisi otomatis -->
+          </div>
+        </div>
+
+        <div class="list">
+          <h3>Petunjuk Singkat</h3>
+          <p class="small">1) Klik <strong>Ganti Kata</strong> untuk menampilkan kata baru.<br>
+          2) Klik <strong>Salin</strong> untuk copy teks ke clipboard.<br>
+          3) Klik <strong>Buka di Tab Baru</strong> untuk menampilkan kata saat ini sendirian (mudah di-share).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      "Aku tuh kadang mikir, kenapa ya aku bisa sesayang ini sama kamu? Padahal kamu kalau chat suka ngilang, balasnya kayak burung hantu—aktif jam 2 pagi. Tapi tetap aja, hati ini auto online kalau itu soal kamu. Entah kenapa, cinta ke kamu tuh kayak paket internet unlimited—nggak ada habisnya, cuma kadang lemot kalau kamu lama bales.",
+      "Kalau ada pelajaran 'cara move on', aku pasti nggak lulus. Soalnya tiap kali udah mau lupa, tiba-tiba kamu muncul cuma buat nanya 'udah makan belum?' Padahal tahu sendiri, pertanyaan kayak gitu efeknya besar—langsung nge-reset perasaan yang udah cape-cape aku tenangkan.",
+      "Aku sayang kamu bukan cuma karena kamu manis, tapi karena kamu punya kemampuan spesial: bikin aku ketawa di saat paling stres, bikin aku senyum tanpa alasan, dan bikin aku craving perhatian kamu terus kayak orang lagi ngidam. Pokoknya kamu tuh bukan tipe aku, tapi kamu jadi satu-satunya yang aku mau.",
+      "Kadang aku iri sama HP kamu, karena kamu pegang tiap hari. Iri juga sama charger kamu, karena dipeluk tiap malam. Tetapi aku bangga jadi orang yang kamu ingat saat butuh sesuatu. Yah walaupun butuhnya cuma password WiFi, tetap bahagiaku.",
+      "Aku bukan orang paling romantis, tapi soal kamu aku rela jadi cringe. Mau dibilang bucin juga nggak apa-apa. Soalnya kalau bukan kamu yang aku bucinin, mau siapa lagi? Sinyal tetangga saja jelek, masa hati ini mau nyambung ke orang lain.",
+      "Cintaku ke kamu itu sederhana: perhatian kecilmu bikin hari-hariku berwarna, dan ketika kamu senyum, rasanya dunia lagi ada diskon besar-besaran—semua terasa lebih ringan. Jadi kalau bisa, minta kamu senyum yang lebih sering ya—biar aku hemat energi buat galau.",
+      "Kamu itu seperti playlist favorit: diputar berulang-ulang nggak bosen-bosen. Entah karena suaramu yang bikin nyaman, atau tingkahmu yang sering bikin aku speechless. Intinya, kamu adalah lagu yang selalu pengen aku dengarkan kapan pun.",
+      "Aku mungkin bukan pangeran dari negeri dongeng, tapi aku janji akan jadi orang yang selalu sedia bantuin kamu ambilin charger, temani nonton drakor, dan jadi tempat curhat paling setia. Kalau itu terdengar sederhana, biarlah—aku suka yang sederhana tapi tulus.",
+      "Malam-malam aku sering mikir lucu: kalau rasa sayang itu bisa dipaketin, aku mau kirim kamu satu paket isinya perhatian, candaan receh, dan doa yang panjang. Kirimnya? Gratis—karena semua itu aku berikan dari hati.",
+      "Kadang aku ngerasa insecure kalau kamu deket sama orang lain. Tapi kemudian aku sadar: aku bukan mau ngatur siapa yang boleh dan nggak boleh, aku cuma takut kehilangan ruang kecil di hatimu. Jadi aku janji akan usaha jadi versi yang bikin kamu nyaman tetap di sampingku."
+    ];
+
+    const quoteText = document.getElementById('quoteText');
+    const miniList = document.getElementById('miniList');
+
+    // tampilkan 3 kutipan awal di panel kanan
+    function renderMiniList(){
+      miniList.innerHTML = '';
+      for(let i=0;i<Math.min(6, quotes.length); i++){
+        const p = document.createElement('p');
+        p.textContent = '• ' + quotes[i].slice(0, 80) + (quotes[i].length>80?'...':'');
+        miniList.appendChild(p);
+      }
+    }
+    renderMiniList();
+
+    // fungsi ganti kata acak
+    function randomQuote(){
+      const idx = Math.floor(Math.random() * quotes.length);
+      return quotes[idx];
+    }
+
+    document.getElementById('btnNew').addEventListener('click', ()=>{
+      const q = randomQuote();
+      // efek fade
+      quoteText.style.opacity = 0;
+      setTimeout(()=> {
+        quoteText.innerText = q;
+        quoteText.style.opacity = 1;
+      }, 220);
+    });
+
+    // salin ke clipboard
+    document.getElementById('btnCopy').addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(quoteText.innerText);
+        alert('Teks disalin ke clipboard. Siap di-paste! 💜');
+      }catch(e){
+        alert('Gagal salin. Browser mungkin tidak mendukung clipboard API.');
+      }
+    });
+
+    // buka quote di tab baru
+    document.getElementById('btnShare').addEventListener('click', ()=>{
+      const text = encodeURIComponent(quoteText.innerText);
+      const html = `<!doctype html><meta charset="utf-8"><title>Share</title><style>body{background:linear-gradient(180deg,#2b0b3a,#5b2b8a);color:#ffe9fb;font-family:Arial;padding:40px} .box{max-width:700px;margin:auto;background:rgba(255,255,255,0.03);padding:28px;border-radius:12px} p{font-size:18px;line-height:1.6}</style><div class="box"><p>${decodeURIComponent(text)}</p></div>`;
+      const w = window.open();
+      w.document.write(html);
+      w.document.close();
+    });
+
+    // inisialisasi: tampilkan quote pertama
+    (function init(){
+      quoteText.innerText = quotes[0];
+    })();
+  </script>
+</body>
+</html>
